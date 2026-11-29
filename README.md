@@ -64,3 +64,8 @@ npm run build
 - `lib/db.ts`：`pg`の接続、パラメーター付きクエリ、履歴保存。
 - `db/migrations/0002_master.sql`：スキーマと初期サンプル。
 - `db/migrations/0003_labels.sql`：データタブの表・列の日本語名。
+
+## ヘルスチェック
+
+`GET /healthz` は認証やデータベース接続なしで `200 ok`（`text/plain`）を返します。
+デプロイ前の起動確認に使うため、`DATABASE_URL` が未設定でも利用できます。
